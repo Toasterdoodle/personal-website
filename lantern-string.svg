@@ -29,14 +29,14 @@
       <circle cy="60" r="2" fill="#ffbd53"/>
     </g>
   </defs>
-  <path d="M0 8Q540 88 1080 8" fill="none" stroke="url(#cord)" stroke-width="1.6"/>
-  <use href="#lamp" transform="translate(60 16.4) scale(.85)"/>
-  <use href="#lamp" transform="translate(180 30.2) scale(.65)"/>
-  <use href="#lamp" transform="translate(300 40.1)"/>
-  <use href="#lamp" transform="translate(420 46) scale(.72)"/>
-  <use href="#lamp" transform="translate(540 48) scale(1.12)"/>
-  <use href="#lamp" transform="translate(660 46) scale(.72)"/>
-  <use href="#lamp" transform="translate(780 40.1)"/>
-  <use href="#lamp" transform="translate(900 30.2) scale(.65)"/>
-  <use href="#lamp" transform="translate(1020 16.4) scale(.85)"/>
+  <path d="M0 29 Q540 45 1080 29" fill="none" stroke="url(#cord)" stroke-width="1.6"/>
+  <use href="#lamp" x="60" y="30.68"/>
+  <use href="#lamp" x="180" y="33.44"/>
+  <use href="#lamp" x="300" y="35.42"/>
+  <use href="#lamp" x="420" y="36.6"/>
+  <use href="#lamp" x="540" y="37"/>
+  <use href="#lamp" x="660" y="36.6"/>
+  <use href="#lamp" x="780" y="35.42"/>
+  <use href="#lamp" x="900" y="33.44"/>
+  <use href="#lamp" x="1020" y="30.68"/>
 </svg>
