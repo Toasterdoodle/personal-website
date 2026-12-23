@@ -1,0 +1,113 @@
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation }
+button:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px }
+#enter { height: 46px; font-size: 30px; padding: 0 30px }
+#enter span { font-size: 16px }
+@media(max-width:420px) {
+  .social { gap: 14px }
+  #enter { padding: 0 12px }
+  .social a { width: 40px }
+}
+body:has(#game[open]) { overflow: hidden }
+#game {
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  padding: 0; border: 0; background: #030c29; color: #fff6ea;
+  overflow: hidden; user-select: none;
+}
+#camera, #sky, #land { position: absolute; inset: 0 }
+#camera { transition: transform 1.65s cubic-bezier(.65,0,.22,1) }
+#game[data-scene="sky"] #camera { transform: translateY(100%) }
+#land {
+  background: url(town.png) center bottom / 100% 100% no-repeat;
+  cursor: crosshair; touch-action: none;
+}
+#land::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: url(stars.svg); mask-image: linear-gradient(black 28%,transparent 53%);
+}
+#game:not([data-scene="town"]) #land { background-image: url(hill.png); background-position: 30% bottom }
+#game:not([data-scene="town"]) .sign, #game[data-scene="town"] #tree { display: none }
+#player {
+  position: absolute; bottom: 2%; width: clamp(64px,16vh,22vw);
+  transform: translateX(-50%); pointer-events: none;
+}
+#player::before {
+  content: ""; position: absolute; bottom: 5%; left: 10%; width: 80%; height: 12%;
+  background: radial-gradient(ellipse, #200e1be6 10%, #36162299 51%, transparent 72%);
+}
+#player img { position: relative; width: 100%; display: block; filter: contrast(1.09) saturate(1.08) }
+#player.reverse img { scale: -1 1 }
+#player.moving img { animation: walk .16s steps(3) infinite alternate }
+@keyframes walk { to { transform: translateY(-3%) rotate(2deg) } }
+#game[data-scene="hill"] #player { bottom: 6.5% }
+#game[data-scene="hill"] #player img { filter: brightness(.88) saturate(.85) }
+.sign {
+  position: absolute; bottom: 32%; padding: 8px 12px; font-size: clamp(18px,2.3vw,34px);
+  color: #fff4bb; background: #79352c; text-shadow: 2px 2px #31112b;
+  border: 4px solid #feb153; box-shadow: 0 0 0 4px #371433,inset 0 -5px #502027;
+}
+.sign::after {
+  content: ""; position: absolute; height: 6vh; width: 9px; top: calc(100% + 4px);
+  left: 48%; background: #954a31; border: 3px solid #391a24;
+}
+.left { left: 2% }
+.right { right: 2% }
+#tree { position: absolute; left: 15%; width: 30%; top: 21%; height: 60%; background: none; border: 0 }
+#tree span { position: absolute; top: 42%; left: 50%; transform: translateX(-50%); white-space: nowrap }
+.hud, #guide {
+  position: absolute; display: flex; align-items: center; gap: 16px; top: 22px;
+  left: 3%; right: 3%; justify-content: space-between; pointer-events: none;
+}
+.hud button, #action, #tree span, #hint:not(:empty), #place {
+  padding: 5px 14px; background: #100e2bec; border: 2px solid #c594dc;
+  box-shadow: 0 4px #240d38; font-size: clamp(17px,1.7vw,24px);
+}
+.hud button, #action { pointer-events: auto }
+#place, #tree span, #action { color: var(--gold) }
+#guide { top: 14%; justify-content: center; text-align: center }
+#game button:hover, #tree:hover span { color: var(--pink); border-color: var(--pink) }
+#sky {
+  transform: translateY(-100%); overflow: auto; user-select: text;
+  background: url(stars.svg), radial-gradient(ellipse at bottom,#302256,transparent 70%),#030c29;
+}
+#game[data-scene="sky"] #guide { display: none }
+.moon {
+  position: absolute; top: 13%; right: 9%; width: clamp(54px,8vw,135px); aspect-ratio: 1;
+  border-radius: 50%; background: #fff4c9; box-shadow: inset -10px -6px #ffda95,0 0 70px #ffdb86a8;
+}
+.history { width: min(90%,960px); margin: 125px auto; position: relative }
+.history h2 { font-size: clamp(38px,5vw,66px); margin: 0 0 54px; max-width: 75% }
+.records { display: grid; grid-template-columns: 1.6fr 1fr; gap: 7%; text-shadow: 0 2px 3px #000 }
+.records p { margin: 10px 0; color: #efeaff }
+.records a { color: var(--pink); text-decoration: underline }
+.records article { padding: 14px 18px; background: #080e2acc; border-left: 3px solid var(--pink) }
+.records article + article { margin-top: 24px }
+.records h3 { font-size: 31px }
+#game[data-scene="sky"] .hud { background: #030c29; inset: 0 0 auto; padding: 16px 3% }
+@media(max-aspect-ratio: 4/3) {
+  #land { background-size: auto 85%; background-color: #030c29 }
+  .sign { bottom: 35%; padding: 6px }
+}
+@media(max-width:700px) {
+  .records { display: block }
+  #jobs { margin-bottom: 24px }
+  .hud { left: 5%; right: 5% }
+  .left { left: 4% }
+  .right { right: 4% }
+}
+@media(prefers-reduced-motion:reduce) {
+  #camera { transition: none }
+  #player.moving img { animation: none }
+}
+#hint:empty { display: none }
+@media(max-aspect-ratio: 1/1) {
+  #game:not([data-scene="town"]) #land {
+    background-position: 38% bottom;
+    background-image: linear-gradient(#030c29, transparent 9%), url(hill.png);
+    background-size: 150% 84.43vw;
+  }
+  #game:not([data-scene="town"]) #land::before {
+    mask-image: linear-gradient(black calc(100% - 84vw), transparent calc(100% - 71vw));
+  }
+  #tree { top: auto; bottom: 12vw; height: 54vw; left: 10% }
+  #game[data-scene="hill"] #player { bottom: 5vw }
+}
