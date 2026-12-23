@@ -229,3 +229,20 @@ main a { font-size: 22px }
   nav .pill { box-shadow: none }
   .label { gap: 10px }
 }
+
+@media (min-width: 761px) and (max-width: 960px) {
+  nav { width: 94%; gap: 14px }
+  .brand { font-size: 24px; gap: 6px }
+  nav .pill { padding: 8px 12px }
+}
+@media (max-width: 560px) {
+  nav {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: 8px;
+    font-size: clamp(17px, 5vw, 21px);
+  }
+  .brand { grid-column: 1 / 3; font-size: 21px; gap: 6px }
+  nav .pill { grid-area: 1 / 3 / 2 / 5; justify-self: end }
+}
