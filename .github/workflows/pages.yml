@@ -1,0 +1,21 @@
+name: Publish portfolio
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: portfolio-deploy
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir public
+          cp index.html style.css blossom.svg lanterns.jpg public/
+          touch public/.nojekyll
+      - uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: public
+          branch: gh-pages

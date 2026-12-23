@@ -1,44 +1,109 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Michael Chen — Software Engineer</title>
-<meta name="description" content="Michael Chen is a New York City software engineer building backend services, cloud infrastructure, and event-driven systems at Capital One.">
-<meta name="theme-color" content="#f5f4ef">
-<meta property="og:title" content="Michael Chen — Software Engineer"><meta property="og:description" content="Backend systems. Cloud infrastructure. Engineering that keeps things running."><meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b4337'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-size='32' fill='%23f5f4ef'%3EM%3C/text%3E%3C/svg%3E">
-<style>
-:root{--paper:#f5f4ef;--ink:#242b28;--muted:#626c65;--line:#d6dad1;--green:#244b3c;--lime:#d7e7b0;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.6}a{color:inherit;text-underline-offset:5px}button,a{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible{outline:3px solid #61883b;outline-offset:5px}.skip{position:absolute;left:20px;top:-80px;background:var(--lime);padding:12px;z-index:10}.skip:focus{top:12px}.wrap{max-width:1180px;margin:auto;padding:0 48px}header{border-bottom:1px solid var(--line)}nav{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{text-decoration:none;font-size:18px;letter-spacing:-.6px;font-weight:700}.brand span{display:inline-flex;align-items:center;justify-content:center;width:33px;height:33px;background:var(--green);color:var(--paper);margin-right:10px;border-radius:50%;font-size:13px;letter-spacing:0}.navlinks{display:flex;gap:30px;font-size:13px}.navlinks a{text-decoration:none}.navlinks a:hover{text-decoration:underline}.eyebrow{font:11px var(--mono);text-transform:uppercase;letter-spacing:1.8px;color:var(--muted)}.hero{padding-top:74px;padding-bottom:65px;display:grid;grid-template-columns:1.25fr 1fr;gap:70px;align-items:center}.location{display:flex;align-items:center;gap:9px;font:12px var(--mono);color:var(--muted)}.dot{height:7px;width:7px;background:#5e8050;border-radius:50%}h1{font-size:clamp(58px,6.8vw,86px);line-height:1.04;letter-spacing:-5px;font-weight:500;margin:28px 0 24px}h1 em{font-family:Georgia,serif;font-weight:400;color:var(--green)}.lead{max-width:480px;font-size:17px;color:var(--muted);line-height:1.75}.actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:32px}.button{display:inline-flex;align-items:center;gap:30px;background:var(--green);color:#fff;padding:13px 19px;text-decoration:none;font-size:13px;border:1px solid var(--green)}.button:hover{background:#18392c}.textlink{font-size:13px;text-decoration:none;border-bottom:1px solid var(--line)}.textlink:hover{border-color:var(--green)}.system{background:#e9ece3;padding:26px;border:1px solid #d6ddcf;position:relative;min-width:0}.systemtop{display:flex;justify-content:space-between;font:10px var(--mono);letter-spacing:1px;color:var(--muted)}.system svg{width:100%;height:auto;margin:31px 0 14px;display:block}.systemnote{font:10px/1.7 var(--mono);color:var(--muted);border-top:1px solid #ced6c7;padding-top:15px}.herofoot{display:flex;align-items:center;gap:24px;padding:23px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px}.herofoot b{font-weight:500}.herofoot .eyebrow{margin-right:auto}.section{padding-top:78px;padding-bottom:14px}.sectionhead{display:flex;align-items:baseline;gap:35px;margin-bottom:30px}.index{font:12px var(--mono);color:var(--muted)}h2{font-size:34px;font-weight:500;letter-spacing:-1.2px;margin:0}.intro{color:var(--muted);max-width:620px;margin:-15px 0 35px 51px;font-size:14px}.workgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.work{border:1px solid var(--line);padding:30px;display:flex;flex-direction:column;min-height:320px;background:#fafaf6}.work:first-child{background:var(--green);color:#f6f7ee}.work:first-child .eyebrow,.work:first-child p{color:#c6d2c4}.work h3{font-size:25px;font-weight:500;line-height:1.2;letter-spacing:-.5px;margin:23px 0 16px}.work p{font-size:14px;color:var(--muted);margin:0 0 23px}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.tag{font:10px var(--mono);padding:5px 8px;border:1px solid var(--line)}.work:first-child .tag{border-color:#597061}.workstat{font:12px var(--mono);margin-bottom:18px}.timeline{border-top:1px solid var(--line)}.role{display:grid;grid-template-columns:210px 1fr;gap:35px;padding:29px 0;border-bottom:1px solid var(--line)}.roleaside{font-size:12px;color:var(--muted)}.company{font-size:17px;color:var(--ink);margin-bottom:5px}.role h3{font-size:17px;font-weight:500;margin:0 0 9px}.role p{font-size:14px;color:var(--muted);margin:0;max-width:680px}.role .sub{margin-top:22px}.split{display:grid;grid-template-columns:1fr 1fr;gap:65px}.skillgroup{border-top:1px solid var(--line);padding:20px 0}.skillgroup h3{font:11px var(--mono);color:var(--muted);margin:0 0 13px;text-transform:uppercase;letter-spacing:1px}.skillgroup p{font-size:14px;line-height:1.9;margin:0}.education{padding:20px 0;border-top:1px solid var(--line)}.education h3{font-size:17px;font-weight:500;margin:0 0 5px}.education p{font-size:13px;color:var(--muted);margin:0 0 8px}.contact{margin-top:80px;padding:48px;background:var(--green);color:var(--paper);display:flex;align-items:center;justify-content:space-between;gap:35px}.contact .eyebrow{color:#c6d2c4}.contact h2{margin:15px 0 10px;font-size:38px}.contact p{font-size:14px;color:#c6d2c4;max-width:480px;margin:0}.contactlinks{display:flex;flex-direction:column;gap:12px;flex-shrink:0}.contactlinks a{font-size:13px}.copy{font:11px var(--mono);background:transparent;border:1px solid #688271;color:#fff;padding:9px 13px;cursor:pointer;align-self:flex-start}.copy:hover{background:#365c49}footer{padding:30px 0;display:flex;justify-content:space-between;font:10px var(--mono);color:var(--muted)}@media(min-width:1400px){.hero{padding-top:90px;padding-bottom:80px}}@media(max-width:850px){.wrap{padding:0 26px}.hero{grid-template-columns:1fr;gap:35px;padding-top:45px}.system{max-width:550px}h1{letter-spacing:-3px}.herofoot{flex-wrap:wrap;gap:12px 25px}.herofoot .eyebrow{width:100%}.split{gap:30px}.contact{padding:30px;align-items:flex-start;flex-direction:column}}@media(max-width:580px){.wrap{padding:0 20px}nav{min-height:75px}.navlinks{gap:17px;font-size:12px}.brand{font-size:0}.brand span{font-size:12px;margin:0}.hero{padding-top:36px;padding-bottom:35px}h1{font-size:61px}.lead{font-size:16px}.workgrid,.split{grid-template-columns:1fr}.work{padding:25px;min-height:300px}.section{padding-top:54px}.sectionhead{gap:22px}h2{font-size:29px}.intro{margin-left:0}.role{grid-template-columns:1fr;gap:12px}.roleaside{display:flex;justify-content:space-between;gap:15px}.company{font-size:15px}.contact{margin-top:55px;padding:27px 23px}.contact h2{font-size:31px}.contactlinks a{overflow-wrap:anywhere}footer{gap:20px}.system{padding:20px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-.projectgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.project{border-top:2px solid var(--green);padding:24px 0 12px;display:flex;flex-direction:column;min-width:0}.project h3{font-size:22px;font-weight:500;line-height:1.25;letter-spacing:-.4px;margin:20px 0 15px}.project p{font-size:14px;color:var(--muted);margin:0 0 18px}.projectdetail{font-size:12px;color:var(--muted);padding-top:16px;border-top:1px solid var(--line);margin-top:auto;margin-bottom:18px}.project .tags{margin-top:0}.projectfooter{margin:26px 0 0}@media(max-width:850px){.projectgrid{grid-template-columns:1fr}.project{padding:22px 0}.navlinks{gap:18px}}@media(max-width:580px){nav{gap:16px;flex-wrap:wrap;padding-top:15px!important;padding-bottom:15px!important}.navlinks{gap:12px;font-size:11px;flex-wrap:wrap;justify-content:flex-end}.brand{flex-shrink:0}.navlinks{flex:1}.project h3{font-size:23px}}
-.skillgroup .credentialdates{font-size:12px;color:var(--muted);margin-top:6px}.role .researchlink{margin-top:14px;font-size:12px;line-height:1.8}.researchlink a{overflow-wrap:anywhere}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Michael Chen · Software Engineer</title>
+  <meta name="description" content="Michael Chen is a software engineer in New York City working on cloud infrastructure and backend services at Capital One.">
+  <meta name="theme-color" content="#0b0b21">
+  <link rel="icon" href="blossom.svg">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body><a class="skip" href="#main">Skip to content</a>
-<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#" aria-label="Michael Chen, home"><span>MC</span>Michael Chen</a><div class="navlinks"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact ↗</a></div></nav></header>
-<main id="main" class="wrap">
-<section class="hero" aria-labelledby="hero-title"><div><div class="location"><span class="dot" aria-hidden="true"></span>SOFTWARE ENGINEER · NEW YORK CITY</div><h1 id="hero-title">Building systems<br>that <em>keep going.</em></h1><p class="lead">I'm Michael, a software engineer at Capital One. I build backend services and cloud infrastructure that automate complex operations and keep systems running reliably.</p><div class="actions"><a class="button" href="#work">Explore my work <span aria-hidden="true">↓</span></a><a class="textlink" href="https://github.com/Toasterdoodle" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="textlink" href="https://www.linkedin.com/in/chen-michael-j/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div>
-<div class="system"><div class="systemtop"><span>ENGINEERING FOCUS</span><span>01 / INFRASTRUCTURE</span></div><svg viewBox="0 0 390 268" role="img" aria-labelledby="diagram-title diagram-desc"><title id="diagram-title">A focus on resilient cloud systems</title><desc id="diagram-desc">A conceptual loop connects observation, reconciliation, and provisioning across cloud infrastructure. This is an illustration of engineering focus, not a production architecture.</desc><defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#cbd3c3"/></pattern><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="none" stroke="#63805a"/></marker></defs><rect width="390" height="268" fill="url(#dots)"/><path d="M195 65V102M136 138H72V208H136M254 138H319V208H254" stroke="#63805a" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/><path d="M195 233V249H358V40H254" stroke="#63805a" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/><rect x="136" y="15" width="118" height="50" rx="3" fill="#f5f4ef" stroke="#9eaf94"/><text x="195" y="45" text-anchor="middle" font-family="monospace" font-size="12" fill="#244b3c">OBSERVE</text><rect x="117" y="103" width="156" height="70" rx="3" fill="#244b3c"/><circle cx="139" cy="124" r="3" fill="#d7e7b0"/><text x="195" y="143" text-anchor="middle" font-family="monospace" font-size="12" fill="#f5f4ef">RECONCILE</text><rect x="136" y="184" width="118" height="49" rx="3" fill="#f5f4ef" stroke="#9eaf94"/><text x="195" y="214" text-anchor="middle" font-family="monospace" font-size="12" fill="#244b3c">PROVISION</text></svg><div class="systemnote">BACKEND SERVICES / EVENT-DRIVEN SYSTEMS / CLOUD AUTOMATION<br>Conceptual illustration · continuous lifecycle management</div></div></section>
-<div class="herofoot"><span class="eyebrow">Experience across</span><b>Capital One</b><span aria-hidden="true">/</span><b>UC Riverside</b><span aria-hidden="true">/</span><b>Liberty Mutual</b></div>
-<section class="section" id="work"><div class="sectionhead"><span class="index">01</span><h2>Selected engineering work</h2></div><p class="intro">A closer look at the infrastructure and services I've helped build at Capital One.</p><div class="workgrid">
-<article class="work"><span class="eyebrow">RELIABILITY & AUTOMATION</span><h3>Keeping server fleets healthy.</h3><p>Built a lifecycle reconciliation engine that continuously probes hundreds of servers, evicts unhealthy instances, and re-provisions replacements.</p><div class="workstat">Hundreds of servers monitored</div><div class="tags"><span class="tag">Lifecycle management</span><span class="tag">Infrastructure automation</span></div></article>
-<article class="work"><span class="eyebrow">CROSS-CLOUD INFRASTRUCTURE</span><h3>One onboarding flow.<br>Two cloud platforms.</h3><p>Designed and maintained an AWS-based service that integrates new and existing EC2 instances and GCP servers into an enterprise session management platform.</p><div class="workstat">Up to 100 servers onboarded per day</div><div class="tags"><span class="tag">AWS EC2</span><span class="tag">GCP</span><span class="tag">Cloud automation</span></div></article>
-<article class="work"><span class="eyebrow">EVENT-DRIVEN SERVICES</span><h3>Moving data between teams.</h3><p>Engineered a decoupled SNS/SQS pub/sub service for three consumer teams, with a centralized schema validation registry. Also developed a high-concurrency Python service to transform multi-tenant JSON payloads and deliver them to REST APIs.</p><div class="tags"><span class="tag">Python</span><span class="tag">SNS / SQS</span><span class="tag">Lambda</span><span class="tag">REST APIs</span></div></article>
-<article class="work"><span class="eyebrow">DATABASE PLATFORMS</span><h3>Making secure access repeatable.</h3><p>Optimized CI/CD pipelines to onboard up to 100 databases per week into an enterprise security platform. Co-designed and implemented a service to provision, modify, and de-provision database access privileges.</p><div class="tags"><span class="tag">CI/CD</span><span class="tag">Identity lifecycle</span><span class="tag">Database security</span></div></article>
-</div></section>
-<section class="section" id="projects" aria-labelledby="projects-title"><div class="sectionhead"><span class="index">02</span><h2 id="projects-title">Projects & explorations</h2></div><p class="intro">Earlier projects in AI applications, information retrieval, and computer vision.</p><div class="projectgrid">
-<article class="project"><span class="eyebrow">2023 / AI APPLICATION</span><h3>QuickReads</h3><p>A mobile app for reading AI-summarized news. It fetched articles related to a user's query and used ChatGPT to summarize them, with Google OAuth login, bookmarks, and settings.</p><div class="projectdetail">React Native frontend · Python backend hosted on AWS Elastic Beanstalk</div><div class="tags"><span class="tag">React Native</span><span class="tag">Python</span><span class="tag">ChatGPT</span><span class="tag">Google OAuth</span></div></article>
-<article class="project"><span class="eyebrow">2023 / INFORMATION RETRIEVAL</span><h3>Academic search engine</h3><p>Built a search engine over a large academic document collection as the final project for an information retrieval course. Used BM25 to retrieve and rank documents for a user's query.</p><div class="projectdetail">From query to ranked results over an academic corpus</div><div class="tags"><span class="tag">Python</span><span class="tag">BM25</span><span class="tag">Search</span></div></article>
-<article class="project"><span class="eyebrow">2022 / COMPUTER VISION</span><h3>FaceRec</h3><p>Trained a convolutional neural network on the CelebA dataset to classify facial features from a selfie. Explored hyperparameter tuning to improve validation accuracy.</p><div class="projectdetail">Image classification with a trained neural network</div><div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">CNN</span><span class="tag">CelebA</span></div></article>
-</div><p class="projectfooter"><a class="textlink" href="https://github.com/Toasterdoodle" target="_blank" rel="noopener noreferrer">Find me on GitHub ↗</a></p></section>
-<section class="section" id="experience"><div class="sectionhead"><span class="index">03</span><h2>Experience</h2></div><div class="timeline">
-<article class="role"><div class="roleaside"><div class="company">Capital One</div><div>New York City, NY</div></div><div><h3>Software Engineer <span class="eyebrow">/ JUN 2025 — PRESENT</span></h3><p>Backend services, cross-cloud onboarding, server lifecycle reconciliation, and high-throughput log publishing for enterprise session management.</p><h3 class="sub">Associate Software Engineer <span class="eyebrow">/ FEB 2024 — JUN 2025</span></h3><p>Technology Development Program. Built event-driven services, database onboarding pipelines, identity lifecycle automation, and event-triggered alerts for unhealthy AWS RDS instances.</p></div></article>
-<article class="role"><div class="roleaside"><div class="company">UC Riverside</div><div>Jun — Aug 2023</div></div><div><h3>Research Assistant</h3><p>Contributed to machine learning and NLP research on detecting COVID-19 misinformation in news media. Implemented an SVD matrix approximation that improved model accuracy by 10%, and contributed statistical analysis to a journal extension of the research.</p><p class="researchlink">Related original paper: <a href="https://ceur-ws.org/Vol-2877/paper1.pdf" target="_blank" rel="noopener noreferrer">KI2TE: Knowledge-Infused InterpreTable Embeddings for COVID-19 Misinformation Detection ↗</a></p></div></article>
-<article class="role"><div class="roleaside"><div class="company">Liberty Mutual</div><div>May — Aug 2022</div></div><div><h3>Software Engineering Intern</h3><p>Migrated legacy on-premise relational database functions to Snowflake with 100% functional parity. Developed REST API endpoints for data ingestion and retrieval.</p></div></article>
-<article class="role"><div class="roleaside"><div class="company">Boston College</div><div>Jul — Aug 2019</div></div><div><h3>Research Intern</h3><p>Collaborated with physics PhD researchers to automate laboratory data collection with Python, enabling equipment that had required manual monitoring to operate independently.</p></div></article>
-</div></section>
-<section class="section" id="about"><div class="sectionhead"><span class="index">04</span><h2>Tools & foundations</h2></div><p class="intro">I enjoy creating things and finding solutions to challenging problems. Outside engineering, I spend time on photography and piano.</p><div class="split"><div><div class="skillgroup"><h3>Languages & frameworks</h3><p>Python · Java · Spring · SQL · JavaScript · Node.js · C · PyTorch · Spark</p></div><div class="skillgroup"><h3>Cloud & delivery</h3><p>AWS: EC2, RDS, SNS, SQS, Lambda, DynamoDB<br>GCP · Docker · Jenkins · Git · CI/CD pipelines</p></div><div class="skillgroup"><h3>Certification</h3><p>AWS Certified Solutions Architect – Associate</p><p class="credentialdates">Issued October 2024 · Expires October 2027</p></div></div><div><div class="education"><h3>University of Massachusetts Amherst</h3><p>BS in Computer Science · 2020 — 2023</p><p>John Adams Scholarship recipient</p></div><div class="education"><h3>Yonsei University</h3><p>Seoul, South Korea · Aug — Dec 2022</p><p>Coursework in international economics, business, and Korean culture and language.</p></div><div class="skillgroup"><h3>Languages</h3><p>English · Native or bilingual proficiency<br>Mandarin · Native or bilingual proficiency</p></div></div></div></section>
-<section class="contact" id="contact"><div><span class="eyebrow">LET'S CONNECT</span><h2>Have something in mind?</h2><p>I'd love to talk about backend engineering, cloud infrastructure, and the systems your team is building.</p></div><div class="contactlinks"><a href="mailto:michaeljchen55@gmail.com">michaeljchen55@gmail.com ↗</a><a href="https://www.linkedin.com/in/chen-michael-j/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a><button class="copy" id="copy-email" type="button">Copy email</button><span id="copy-status" role="status" style="font-size:12px"></span></div></section>
-</main><div class="wrap"><footer><span>© 2026 MICHAEL CHEN</span><span>SOFTWARE ENGINEER · NYC</span></footer></div>
-<script>document.getElementById('copy-email').addEventListener('click',async()=>{const s=document.getElementById('copy-status');try{await navigator.clipboard.writeText('michaeljchen55@gmail.com');s.textContent='Email copied.'}catch{s.textContent='Please select and copy the email above.'}});</script>
-</body></html>
+<body>
+  <a class="skip" href="#about">Skip introduction</a>
+  <header id="home">
+    <nav aria-label="Main">
+      <a class="brand" href="#home"><img src="blossom.svg" width="36" height="36" alt="">Michael Chen</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a class="pill" href="#contact">Get in touch <span>↗</span></a>
+    </nav>
+    <div class="intro">
+      <p class="label">Software Engineer</p>
+      <h1>Michael <em>Chen</em></h1>
+      <p class="bio">I build backend services and cloud infrastructure at Capital One in New York City.</p>
+      <div class="social">
+        <a href="https://github.com/Toasterdoodle" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1a11 11 0 0 0-3.48 21.43c.55.1.75-.24.75-.53v-2.1c-3.06.66-3.7-1.3-3.7-1.3-.5-1.28-1.22-1.62-1.22-1.62-1-.68.08-.67.08-.67 1.1.08 1.69 1.14 1.69 1.14.98 1.68 2.58 1.2 3.21.92.1-.71.38-1.2.7-1.47-2.44-.28-5-1.22-5-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.5 0c2.1-1.43 3.03-1.13 3.03-1.13.6 1.51.22 2.63.11 2.91.7.77 1.13 1.75 1.13 2.95 0 4.23-2.57 5.16-5.02 5.43.4.34.75 1.01.75 2.04v3.07c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/chen-michael-j/" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 2H20Q22 2 22 4V20Q22 22 20 22H4Q2 22 2 20V4Q2 2 4 2M5 9H8V19H5ZM6.5 4.5a1.7 1.7 0 1 0 .01 0M10 9H13V10.4Q14 8.7 16 8.7Q19.2 8.7 19.2 13V19H16.2V13.8Q16.2 11.4 14.7 11.4Q13 11.4 13 13.8V19H10Z"/></svg>
+        </a>
+        <a href="mailto:michaeljchen55@gmail.com" aria-label="Email Michael">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+        </a>
+      </div>
+    </div>
+    <a class="scroll" href="#about" aria-label="Scroll to about">↓</a>
+  </header>
+  <main>
+    <section id="about">
+      <h2>About <em>me</em></h2>
+      <div>
+        <p>My favorite engineering problems start with a task someone has to repeat. At Capital One, I’ve built software that checks hundreds of servers, replaces unhealthy instances, and brings new machines online across AWS and Google Cloud.</p>
+        <p>I studied computer science at UMass Amherst and spent a semester at Yonsei University in Seoul. Outside of work, I take portraits and arrange music for piano.</p>
+        <small>AWS Certified Solutions Architect – Associate</small>
+      </div>
+    </section>
+    <section id="experience">
+      <h2>Experience</h2>
+      <div>
+        <article>
+          <small>Feb 2024 – Present</small>
+          <h3>Capital One</h3>
+          <strong>Software Engineer</strong>
+          <p>I built a service that onboards up to 100 servers a day and improved deployment pipelines to onboard up to 100 databases a week. I also built an event publishing service for three teams using SNS, SQS, and Lambda.</p>
+          <p>I joined as an Associate Software Engineer and moved into my current role in June 2025.</p>
+        </article>
+        <article>
+          <small>Jun – Aug 2023</small>
+          <h3>UC Riverside</h3>
+          <strong>Research Assistant</strong>
+          <p>I used matrix approximation to improve the accuracy of a model for detecting misinformation in news articles by 10%.</p>
+          <a href="https://ceur-ws.org/Vol-2877/paper1.pdf">Related research paper ↗</a>
+        </article>
+        <article>
+          <small>May – Aug 2022</small>
+          <h3>Liberty Mutual</h3>
+          <strong>Software Engineering Intern</strong>
+          <p>I migrated database functions to Snowflake and built REST endpoints for writing and retrieving data.</p>
+        </article>
+        <article>
+          <small>Jul – Aug 2019</small>
+          <h3>Boston College</h3>
+          <strong>Research Intern</strong>
+          <p>I worked with physics researchers to automate data collection so experiments could run without constant monitoring.</p>
+        </article>
+      </div>
+    </section>
+    <section id="projects">
+      <h2>Projects</h2>
+      <div>
+        <article>
+          <small>React Native · Python · AWS</small>
+          <h3>QuickReads</h3>
+          <p>A mobile app that finds articles on a topic, summarizes them with ChatGPT, and lets readers save stories for later.</p>
+        </article>
+        <article>
+          <small>Python · BM25</small>
+          <h3>Academic search engine</h3>
+          <p>A search engine that ranks papers by how often query terms appear in each document and how rare they are across the collection.</p>
+        </article>
+        <article>
+          <small>PyTorch · Python</small>
+          <h3>FaceRec</h3>
+          <p>A convolutional neural network trained on CelebA to identify facial features in selfies. I experimented with training settings to improve validation accuracy.</p>
+        </article>
+        <a href="https://github.com/Toasterdoodle">Visit my GitHub ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <img src="blossom.svg" alt="" width="40" height="40">
+    <h2>Get in <em>touch</em></h2>
+    <a class="pill" href="mailto:michaeljchen55@gmail.com">michaeljchen55@gmail.com ↗</a>
+    <a href="#home">Back to top ↑</a>
+  </footer>
+</body>
+</html>
