@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 -25 50 50">
-  <path id="petal" d="M0 -3 C-13 -10 -8 -22 -3 -23 L0 -19 L3 -23 C8 -22 13 -10 0 -3" fill="#ffa2de"/>
-  <use href="#petal" transform="rotate(72)"/>
-  <use href="#petal" transform="rotate(144)"/>
-  <use href="#petal" transform="rotate(216)"/>
-  <use href="#petal" transform="rotate(288)"/>
-  <circle r="4" fill="#ffce80"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 17 17" shape-rendering="crispEdges">
+  <path fill="#c34a95" d="M6 1h5v4h5v5h-3v2h1v3h-2v1H9v-2H8v2H4v-2H3v-3H1V5h5Z"/>
+  <path fill="#ff9bd3" d="M6 0h2v1h1V0h2v2h1v3h2V4h2v1h1v4h-2v1h-3v1h2v3h-4v-2H7v2H4v-3h1v-1H2V9H0V5h2V4h2v1h1V2h1Z"/>
+  <path fill="#ffe5f1" d="M6 2h2v2H6zM2 6h3v1H2zM13 6h2v1h-2zM5 11h1v2H5zM11 11h1v2h-1z"/>
+  <path fill="#f57657" d="M6 6h5v5H6z"/>
+  <path fill="#fff094" d="M7 7h3v3H7z"/>
 </svg>

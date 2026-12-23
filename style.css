@@ -1,3 +1,9 @@
+@font-face {
+  font-family: Pixelify;
+  src: url(pixelify.ttf) format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+}
 :root {
   --night: #0b0b21;
   --pink: #f598e2;
@@ -15,13 +21,32 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px }
 .skip { position: absolute; top: -6rem; background: var(--night); padding: 1rem }
 .skip:focus { top: 0 }
 header {
-  min-height: max(680px,100svh);
+  min-height: max(680px, 100svh, min(60vw, 1060px));
   display: grid;
   grid-template-rows: auto 1fr auto;
+  position: relative;
+  isolation: isolate;
+}
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 80px;
+  z-index: -1;
   background:
-    linear-gradient(180deg,#09092099,transparent 23%,transparent 72%,var(--night)),
-    radial-gradient(ellipse 45% 40% at 50% 41%,#090921ed 10%,#0c09227a 65%,transparent),
-    url(lanterns.jpg) center 55% / 100% 120% no-repeat;
+    linear-gradient(#090921aa, transparent 18%, transparent 94%, var(--night)),
+    radial-gradient(ellipse 40% 26% at 50% 55%, #09092199, transparent),
+    url(town.png) center bottom / 100% 100% no-repeat;
+}
+header::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 80px;
+  z-index: -1;
+  pointer-events: none;
+  background: url(stars.svg) center top;
+  mask-image: radial-gradient(ellipse 52% 62% at 50% 0%, black 72%, transparent 100%),
+              radial-gradient(ellipse 28% 21% at 50% 41%, #0003 40%, black);
+  mask-composite: intersect;
 }
 nav, .brand, .social, .pill, .label {
   display: flex;
@@ -36,11 +61,11 @@ nav {
   font-size: 15px;
   font-weight: 500;
 }
-.brand { margin-right: auto; gap: 12px; font: 24px Georgia, serif }
+.brand { margin-right: auto; gap: 12px; font: 24px Pixelify, monospace }
 .pill {
   gap: 12px;
   padding: 10px 22px;
-  border-radius: 40px;
+  border: 0;
   background: var(--pink);
   color: #230d2b;
   font-weight: 600;
@@ -49,7 +74,7 @@ nav {
 .intro {
   align-self: center;
   text-align: center;
-  padding: 2rem 1rem max(6rem,18svh);
+  padding: 2rem 1rem max(9rem,25svh);
   text-shadow: 0 2px 18px #09091c;
 }
 .label, small {
@@ -67,8 +92,8 @@ nav {
   background: linear-gradient(90deg,transparent,var(--pink));
 }
 .label::after { transform: rotate(180deg) }
-h1, h2, h3 { font-family: Georgia, serif; font-weight: 400; line-height: 1.1 }
-h1 { font-size: clamp(68px,9.6vw,160px); letter-spacing: -.055em; margin: 14px 0 18px }
+h1, h2, h3 { font-family: Pixelify, monospace; font-weight: 400; line-height: 1.1 }
+h1 { font-size: clamp(68px,9vw,160px); letter-spacing: -.055em; margin: 14px 0 18px }
 .bio { max-width: 485px; margin: auto; font-size: clamp(17px,1.4vw,20px); text-wrap: balance }
 .social { margin-top: 28px; gap: 16px }
 .social a, .scroll {
@@ -78,7 +103,7 @@ h1 { font-size: clamp(68px,9.6vw,160px); letter-spacing: -.055em; margin: 14px 0
   height: 46px;
   border: 1px solid #ffdcf659;
   background: #110e29ad;
-  border-radius: 50%;
+  border-radius: 0;
 }
 .social svg { width: 23px }
 .social a:hover, .scroll:hover { border-color: var(--pink); background: #391938 }
@@ -100,7 +125,7 @@ section::after {
   pointer-events: none;
   z-index: 1;
 }
-h2 { font-size: clamp(42px,5vw,68px); letter-spacing: -.045em }
+h2 { font-size: clamp(36px,4.6vw,62px); letter-spacing: -.045em }
 section h2::before {
   content: "";
   display: block;
@@ -119,13 +144,33 @@ footer {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 100px 12px 44px;
-  gap: 24px;
-  background: linear-gradient(var(--night),#110b2ab8), url(lanterns.jpg) center 82% / cover;
+  justify-content: center;
+  min-height: 33.33vw;
+  padding: max(110px, 8vw) 12px 32px;
+  gap: 20px;
+  background:
+    linear-gradient(var(--night), transparent 14%),
+    url(river.png) center bottom / 100% 100% no-repeat;
 }
-footer a:last-child { margin-top: 54px; font-size: 14px }
-@media (max-aspect-ratio: 1/1) {
-  header { background-size: auto, auto, cover; background-position: center, center, 52% bottom }
+footer a:last-child { margin-top: 16px; font-size: 16px }
+@media (max-width: 900px) {
+  footer {
+    padding: 90px 12px calc(33.33vw + 28px);
+    background-size: 100% 33.33vw;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+  }
+}
+@media (max-aspect-ratio: 4/3) {
+  header::after {
+    mask-image: linear-gradient(black 48%, transparent 61%);
+    background-size: 390px auto;
+  }
+  header::before {
+    background-color: #020c2c;
+    background-size: auto, auto, auto 85%;
+    background-position: center, center, 46% bottom;
+  }
 }
 @media (max-width: 760px) {
   section::after { background-size: 130% auto; height: 116px }
@@ -133,12 +178,12 @@ footer a:last-child { margin-top: 54px; font-size: 14px }
   .brand { font-size: 0; gap: 0 }
   nav .pill { background: transparent; color: var(--pink); padding: 0 }
   nav .pill span { display: none }
-  header {
-    background:
-      linear-gradient(#09092188,#09092122 15%,#09092194 48%,transparent 75%,var(--night)),
-      url(lanterns.jpg) 51% bottom / cover;
+  header::after {
+    mask-image: linear-gradient(black 55%, transparent 68%);
+    background-size: 320px auto;
   }
-  h1 { font-size: 14vw }
+  header::before { background-size: auto, auto, auto 71% }
+  h1 { font-size: 12vw }
   .label { font-size: 10px; gap: 10px }
   .label::before, .label::after { width: 32px }
   .bio { max-width: 340px }
@@ -154,4 +199,39 @@ footer a:last-child { margin-top: 54px; font-size: 14px }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth }
+}
+
+nav, .label, small, footer, main a { font-family: Pixelify, monospace }
+nav { font-size: clamp(16px,1.45vw,21px) }
+.brand { font-weight: 600 }
+h1, h2, h3, .brand {
+  text-shadow: 0 .055em #744478, .045em .095em #240f42;
+}
+h1 { font-weight: 700; letter-spacing: -.045em }
+em { font-style: normal; color: var(--pink) }
+.label { color: var(--gold); font-size: clamp(13px,1.35vw,20px); letter-spacing: .16em }
+.label::before, .label::after {
+  background: var(--gold);
+  width: 15px;
+  height: 15px;
+  clip-path: polygon(40% 0,60% 0,60% 30%,70% 30%,70% 40%,100% 40%,100% 60%,70% 60%,70% 70%,60% 70%,60% 100%,40% 100%,40% 70%,30% 70%,30% 60%,0 60%,0 40%,30% 40%,30% 30%,40% 30%);
+}
+small { font-size: 15px; letter-spacing: .06em }
+main a { font-size: 19px }
+.social a, .scroll, .pill {
+  --edge: #c695ec;
+  border: 0;
+  box-shadow: inset 0 3px #ffffff42, inset 0 -4px #460c5266,
+    -3px 0 var(--edge), 3px 0 var(--edge), 0 -3px var(--edge),
+    0 3px var(--edge), 0 7px #1a0b32;
+}
+.social a, .scroll { background: #241542; color: #ffdcf6 }
+.social a:hover, .scroll:hover { --edge: var(--gold); color: var(--gold) }
+.social { gap: 22px }
+.pill { --edge: #ffcef0 }
+.pill:active, .social a:active, .scroll:active { transform: translateY(3px) }
+@media (max-width: 760px) {
+  nav { font-size: clamp(12px,3.65vw,17px) }
+  nav .pill { box-shadow: none }
+  .label { gap: 10px }
 }
