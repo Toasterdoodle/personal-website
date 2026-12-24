@@ -6,8 +6,9 @@
   <title>Michael Chen · Software Engineer</title>
   <meta name="description" content="Michael Chen is a software engineer in New York City working on cloud infrastructure and backend services at Capital One.">
   <meta name="theme-color" content="#0b0b21">
-  <link rel="icon" href="blossom.svg">
+  <link rel="icon" href="blossom.svg?v=2">
   <link rel="stylesheet" href="style.css">
+  <script defer src="shop-lanterns.js"></script>
   <script defer src="star-dividers.js"></script>
 </head>
 <body>
@@ -30,7 +31,96 @@
           <image id="market" href="sprites-market.png" width="1448" height="1086"/>
           <image id="bridge" href="sprites-bridge.png" width="1448" height="1086"/>
           <image id="river" href="sprites-river.png" width="1448" height="1086"/>
+          <radialGradient id="window-glow">
+            <stop stop-color="#fff9b0" stop-opacity=".32"/>
+            <stop offset=".44" stop-color="#ffdc60" stop-opacity=".25"/>
+            <stop offset=".68" stop-color="#ff920d" stop-opacity=".16"/>
+            <stop offset="1" stop-color="#ff7100" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="lamp-glow">
+            <stop stop-color="#fff98c" stop-opacity=".96"/>
+            <stop offset=".28" stop-color="#ffab20" stop-opacity=".67"/>
+            <stop offset=".56" stop-color="#ff7200" stop-opacity=".25"/>
+            <stop offset="1" stop-color="#ff5400" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="lamp-silk">
+            <stop stop-color="#fffed6"/>
+            <stop offset=".54" stop-color="#ffeb58"/>
+            <stop offset=".85" stop-color="#ffb219"/>
+            <stop offset="1" stop-color="#ff710e"/>
+          </radialGradient>
+          <g id="paper-lamp" shape-rendering="crispEdges">
+            <path fill="#681628" d="M-2 0h4v74h-4zM-6 70h12v20H-6z"/>
+            <path fill="#ffb22c" d="M-1 0h2v72h-2z"/>
+            <path fill="#e7390c" d="M-4 72h8v16h-8z"/>
+            <path fill="#ff8b11" d="M-2 72h2v14h-2z"/>
+            <path fill="#f44b0b" stroke="#902010" stroke-width="2" d="M-11 10h22v55h-22z"/>
+            <path fill="url(#lamp-silk)" stroke="#ee580b" stroke-width="2" d="M-14 16h28v3h5v5h2v26h-2v6h-5v3h-28v-3h-5v-6h-2V24h2v-5h5z"/>
+            <path fill="none" stroke="#ff9710" stroke-width="2" opacity=".75" d="M-19 25h38M-20 30h40M-20 46h40M-19 51h38M-11 17v41M11 17v41"/>
+            <path fill="#fffab1" d="M-8 32h4v10h-4zM-4 61h8v2h-8z"/>
+          </g>
+          <g id="lit-lamp">
+            <circle cy="38" r="56" fill="url(#lamp-glow)"/>
+            <use href="#paper-lamp"/>
+          </g>
         </defs>
+        <image class="town-backdrop" href="festival-no-shops.png" width="1671" height="941" preserveAspectRatio="none"/>
+        <!-- Match the 1672 px artwork to the 1671-unit town viewBox. -->
+        <g id="shop-left">
+          <image href="sprites-shop-left.png" x="0" y="260" width="380" height="620"
+                 transform="scale(0.999401914 1)" preserveAspectRatio="none"/>
+          <g class="window-light" transform="translate(0 260)">
+            <ellipse cx="82" cy="205" rx="48" ry="67"/>
+            <ellipse cx="153" cy="218" rx="46" ry="63"/>
+            <ellipse cx="218" cy="231" rx="43" ry="58"/>
+            <ellipse cx="66" cy="430" rx="51" ry="73"/>
+            <ellipse cx="264" cy="435" rx="49" ry="70"/>
+          </g>
+          <!-- Upper left eave -->
+          <g class="shop-lanterns">
+            <use href="#lit-lamp" transform="translate(36 379) scale(.9)"/>
+            <use href="#lit-lamp" transform="translate(109 397) scale(.9)"/>
+            <use href="#lit-lamp" transform="translate(182 417) scale(.9)"/>
+            <use href="#lit-lamp" transform="translate(255 435) scale(.9)"/>
+          </g>
+          <!-- Lower left eave -->
+          <g class="shop-lanterns">
+            <use href="#lit-lamp" transform="translate(23 589) scale(.9)"/>
+            <use href="#lit-lamp" transform="translate(104 600) scale(.9)"/>
+            <use href="#lit-lamp" transform="translate(185 607) scale(.9)"/>
+            <use href="#lit-lamp" transform="translate(266 615) scale(.9)"/>
+            <use href="#lit-lamp" transform="translate(347 615) scale(.9)"/>
+          </g>
+        </g>
+        <g id="shop-right">
+          <image href="sprites-shop-right.png" x="1292" y="260" width="380" height="620"
+                 transform="scale(0.999401914 1)" preserveAspectRatio="none"/>
+          <g class="window-light" transform="translate(1291 260)">
+            <ellipse cx="162" cy="230" rx="46" ry="60"/>
+            <ellipse cx="231" cy="217" rx="47" ry="63"/>
+            <ellipse cx="302" cy="204" rx="49" ry="67"/>
+            <ellipse cx="219" cy="425" rx="54" ry="74"/>
+            <ellipse cx="310" cy="420" rx="56" ry="77"/>
+          </g>
+          <!-- Upper right eave -->
+          <g class="shop-lanterns">
+            <use href="#lit-lamp" transform="translate(1413 435) scale(.9)"/>
+            <use href="#lit-lamp" transform="translate(1489 416) scale(.9)"/>
+            <use href="#lit-lamp" transform="translate(1565 398) scale(.9)"/>
+            <use href="#lit-lamp" transform="translate(1641 379) scale(.9)"/>
+          </g>
+          <!-- Lower right eave -->
+          <g class="shop-lanterns">
+            <use href="#lit-lamp" transform="translate(1334 608) scale(.9)"/>
+            <use href="#lit-lamp" transform="translate(1414 608) scale(.9)"/>
+            <use href="#lit-lamp" transform="translate(1494 600) scale(.9)"/>
+            <use href="#lit-lamp" transform="translate(1574 593) scale(.9)"/>
+            <use href="#lit-lamp" transform="translate(1654 584) scale(.9)"/>
+          </g>
+        </g>
+
+        <image href="sprites-cherry-trees.png" width="1671" height="941" preserveAspectRatio="none" pointer-events="none"/>
+
         <!-- Stepped silhouettes beneath the stalls, feet, paws and fishing stool. -->
         <g fill="#280d1d" opacity=".66" shape-rendering="crispEdges">
           <path d="M70 875H99V871H223V875H254V879H266V883H247V887H184V891H141V887H86V883H61V879H70Z"/>
@@ -55,7 +145,7 @@
       </svg>
     </div>
     <nav aria-label="Main">
-      <a class="brand" href="#home"><img src="blossom.svg" width="36" height="36" alt="">Michael Chen</a>
+      <a class="brand" href="#home"><img src="blossom.svg?v=2" width="36" height="36" alt="">Michael Chen</a>
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#education">Education</a>
@@ -213,7 +303,7 @@
     </section>
   </main>
   <footer id="contact">
-    <img src="blossom.svg" alt="" width="40" height="40">
+    <img src="blossom.svg?v=2" alt="" width="40" height="40">
     <h2>Get in <em>touch</em></h2>
     <a class="pill" href="mailto:michaeljchen55@gmail.com">michaeljchen55@gmail.com ↗</a>
     <a href="#home">Back to top ↑</a>
