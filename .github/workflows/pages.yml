@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir public
-          cp index.html style.css blossom.svg lantern-string.svg river.png sprites-*.png town-background.png stars.svg twinkle.svg jersey15.ttf OFL.txt michael-chen-resume.pdf public/
+          cp index.html style.css star-dividers.js blossom.svg river.png sprites-*.png town-background.png stars.svg twinkle.svg jersey15.ttf OFL.txt michael-chen-resume.pdf public/
           touch public/.nojekyll
       - uses: JamesIves/github-pages-deploy-action@v4
         with:

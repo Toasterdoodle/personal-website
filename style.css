@@ -119,22 +119,51 @@ h1 { font-size: clamp(68px,10vw,160px); letter-spacing: 0; margin: 14px 0 18px }
 .social svg { width: 23px }
 .social a:hover, .scroll:hover { border-color: var(--pink); background: #391938 }
 .scroll { margin: 0 auto 28px; font-size: 23px }
-main { max-width: 1080px; margin: auto; padding: 0 6% ; box-sizing: content-box }
+main { position: relative; isolation: isolate; padding-inline: max(6%, (100% - 1080px) / 2) }
 section {
   display: grid;
   grid-template-columns: 40% 1fr;
   padding: clamp(64px,8vw,120px) 0;
   position: relative;
 }
-section:not(:last-child)::after {
-  content: "";
+.star-divider {
   position: absolute;
   inset: 100% 0 auto;
-  height: max(88px, min(12vw, 144px));
   transform: translateY(-50%);
-  background: url(lantern-string.svg) center / 100% auto no-repeat;
-  pointer-events: none;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
   z-index: 1;
+}
+.star-divider::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ad9ae18c 7% 93%, transparent);
+}
+.star-divider > span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #ffbced;
+}
+.star-divider > span:nth-child(even) { color: #adcaff }
+.star-divider > span:nth-child(3n + 2) { color: var(--gold) }
+.star-divider svg {
+  width: 19px;
+  fill: currentColor;
+  pointer-events: none;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+.star-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(closest-side, currentColor, transparent);
+  opacity: .45;
+  pointer-events: none;
 }
 h2 { font-size: clamp(36px,4.6vw,62px); letter-spacing: 0 }
 section h2::before {
@@ -186,7 +215,7 @@ footer a:last-child { margin-top: 16px; font-size: 20px }
   }
 }
 @media (max-width: 760px) {
-  section:not(:last-child)::after { background-size: 130% auto; height: 116px }
+  .star-divider > span:nth-child(n + 8) { display: none }
   nav { width: 92%; gap: 16px; font-size: 13px; padding: 22px 0 }
   .brand { font-size: 0; gap: 0 }
   nav .pill { background: transparent; color: var(--pink); padding: 0 }
@@ -204,7 +233,7 @@ footer a:last-child { margin-top: 16px; font-size: 20px }
   section h2::before { display: inline-block; margin: 0 12px 0 0 }
 }
 @media (max-width: 520px) {
-  section:not(:last-child)::after { background-size: 180% auto }
+  .star-divider > span:nth-child(n + 6) { display: none }
 }
 @media (max-width: 390px) {
   nav { gap: 10px; font-size: 12px }
@@ -320,4 +349,47 @@ main a { font-size: 22px }
     5% { transform: rotate(-12deg) translateX(-13vw) scaleX(1) }
     11%, 100% { opacity: 0; transform: rotate(-12deg) translateX(-29vw) scaleX(.12) }
   }
+}
+
+/* Let the stars shine most brightly in the margins and between headings. */
+main::before {
+  content: "";
+  position: absolute;
+  inset: -64px 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url(stars.svg) center top / 420px auto;
+  mask-image: linear-gradient(transparent, black 100px, black calc(100% - 90px), transparent),
+    linear-gradient(90deg, #000b, #0009 34%, #0003 43%, #0003 91%, #000b);
+  mask-composite: intersect;
+}
+.constellation {
+  display: block;
+  width: 68%;
+  margin: 44px 0 0 3%;
+  fill: #ffe4fc;
+  pointer-events: none;
+}
+.constellation use { filter: drop-shadow(0 0 4px #fc7de899) }
+.constellation use:nth-child(3n) { fill: var(--gold) }
+.constellation use:nth-child(4n) { fill: #a9caff }
+@media (prefers-reduced-motion: no-preference) {
+  main::before { background-image: url(twinkle.svg) }
+  .constellation use { animation: starlight 3.6s ease-in-out infinite }
+  .constellation use:nth-child(even) { animation-delay: -1.7s }
+  .constellation use:nth-child(3n) { animation-duration: 4.7s; animation-delay: -.8s }
+}
+@keyframes starlight {
+  0%, 100% { opacity: .5 }
+  27%, 67% { opacity: 1 }
+  46% { opacity: .7 }
+  86% { opacity: .32 }
+}
+@media (max-width: 760px) {
+  main::before {
+    background-size: 300px auto;
+    mask-image: linear-gradient(transparent, #0006 110px, #0005 calc(100% - 80px), transparent);
+  }
+  .section-title { display: flex; align-items: center; justify-content: space-between }
+  .constellation { width: 34%; max-width: 165px; margin: 0 }
 }
