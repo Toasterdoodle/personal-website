@@ -32,7 +32,6 @@ header {
   inset: 0 0 80px;
   overflow: hidden;
   z-index: -2;
-  background: #020c2c;
   pointer-events: none;
 }
 .town {
@@ -40,7 +39,6 @@ header {
   bottom: 0;
   width: 100%;
   height: 100%;
-  background: url(town-background.png) center / 100% 100% no-repeat;
 }
 .stage::after {
   content: "";
@@ -48,15 +46,18 @@ header {
   inset: 0;
   background:
     linear-gradient(#090921aa, transparent 18%, transparent 94%, var(--night)),
-    radial-gradient(ellipse 40% 26% at 50% 55%, #09092199, transparent);
+    radial-gradient(ellipse 40% 26% at 50% 55%, #09092133, transparent);
 }
 .town > svg { overflow: hidden }
-header::after {
+.window-light {
+  fill: url(#window-glow);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.night::before {
   content: "";
   position: absolute;
-  inset: 0 0 80px;
-  z-index: -2;
-  pointer-events: none;
+  inset: 0;
   background: url(stars.svg) center top;
   mask-image: radial-gradient(ellipse 52% 62% at 50% 0%, black 72%, transparent 100%),
               radial-gradient(ellipse 28% 21% at 50% 41%, #0003 40%, black);
@@ -104,7 +105,7 @@ nav {
 }
 .label::after { transform: rotate(180deg) }
 h1, h2, h3 { font-weight: 400; line-height: 1.1 }
-h1 { font-size: clamp(68px,10vw,160px); letter-spacing: 0; margin: 14px 0 18px }
+h1 { font-size: clamp(68px,10vw,160px); letter-spacing: 0; width: fit-content; margin: 14px auto 18px }
 .bio { max-width: 485px; margin: auto; font-size: clamp(22px,1.7vw,26px); text-wrap: balance }
 .social { margin-top: 28px; gap: 16px }
 .social a, .scroll {
@@ -165,11 +166,21 @@ section {
   opacity: .45;
   pointer-events: none;
 }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .star-glow {
+    transition: transform .45s ease-out, opacity .45s ease-out;
+  }
+  .star-divider > span:hover .star-glow {
+    transform: scale(2);
+    opacity: 1;
+    transition: transform 12s cubic-bezier(0, .7, .1, 1), opacity .3s ease-out;
+  }
+}
 h2 { font-size: clamp(36px,4.6vw,62px); letter-spacing: 0 }
 section h2::before {
   content: "";
   display: block;
-  background: url(blossom.svg) center / contain no-repeat;
+  background: url(blossom.svg?v=2) center / contain no-repeat;
   width: 26px;
   height: 26px;
   margin-bottom: 18px;
@@ -202,7 +213,7 @@ footer a:last-child { margin-top: 16px; font-size: 20px }
   }
 }
 @media (max-aspect-ratio: 4/3) {
-  header::after {
+  .night::before {
     mask-image: linear-gradient(black 48%, transparent 61%);
     background-size: 390px auto;
   }
@@ -220,7 +231,7 @@ footer a:last-child { margin-top: 16px; font-size: 20px }
   .brand { font-size: 0; gap: 0 }
   nav .pill { background: transparent; color: var(--pink); padding: 0 }
   nav .pill span { display: none }
-  header::after {
+  .night::before {
     mask-image: linear-gradient(black 55%, transparent 68%);
     background-size: 320px auto;
   }
@@ -237,7 +248,7 @@ footer a:last-child { margin-top: 16px; font-size: 20px }
 }
 @media (max-width: 390px) {
   nav { gap: 10px; font-size: 12px }
-  .brand img { width: 28px }
+  .brand img { width: 28px; height: 28px }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth }
@@ -293,14 +304,15 @@ main a { font-size: 22px }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  header::after { background-image: url(twinkle.svg) }
+  .night::before { background-image: url(twinkle.svg) }
 }
 
-/* Keep the moon above the star field and behind the portfolio text. */
+/* The town and cherry trees occlude everything in the sky. */
 .night {
   position: absolute;
   inset: 0 0 80px;
-  z-index: -1;
+  z-index: -3;
+  background: #020829;
   overflow: hidden;
   pointer-events: none;
 }
@@ -393,3 +405,8 @@ main::before {
   .section-title { display: flex; align-items: center; justify-content: space-between }
   .constellation { width: 34%; max-width: 165px; margin: 0 }
 }
+
+/* Let pointers reach the shop lights through empty space in the intro. */
+.intro, .intro .social { pointer-events: none }
+.intro .bio, .intro h1, .social a { pointer-events: auto }
+.shop-lanterns rect { fill: transparent; pointer-events: all; cursor: pointer; touch-action: manipulation }
