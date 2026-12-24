@@ -1,6 +1,6 @@
 # Michael Chen’s portfolio
 
-[Visit the site](https://toasterdoodle.github.io/) · [View my résumé](michael-chen-resume.pdf)
+[Visit the site](https://toasterdoodle.github.io/personal-website/) · [View my résumé](michael-chen-resume.pdf)
 
 My software engineering portfolio features my experience, education, and projects against a pixel-art festival backdrop. The site uses plain HTML, CSS, and JavaScript.
 
