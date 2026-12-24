@@ -49,10 +49,27 @@ header {
     radial-gradient(ellipse 40% 26% at 50% 55%, #09092133, transparent);
 }
 .town > svg { overflow: hidden }
+.town-backdrop { image-rendering: pixelated }
 .window-light {
   fill: url(#window-glow);
   mix-blend-mode: screen;
   pointer-events: none;
+}
+.window-light ellipse { opacity: .5 }
+@media (prefers-reduced-motion: no-preference) {
+  #shop-right .window-light { --glow-offset: -2.4s }
+  .window-light ellipse {
+    animation: window-glow-pulse 4.5s ease-in-out infinite;
+    animation-delay: calc(var(--glow-offset, 0s) + var(--pane-delay, 0s));
+  }
+  .window-light ellipse:nth-child(2) { --pane-delay: -3.2s; animation-duration: 5.2s }
+  .window-light ellipse:nth-child(3) { --pane-delay: -1.5s; animation-duration: 4.2s }
+  .window-light ellipse:nth-child(4) { --pane-delay: -4.8s; animation-duration: 4.9s }
+  .window-light ellipse:nth-child(5) { --pane-delay: -2s; animation-duration: 5.5s }
+}
+@keyframes window-glow-pulse {
+  0%, 100% { opacity: .175 }
+  50% { opacity: 1 }
 }
 .night::before {
   content: "";
