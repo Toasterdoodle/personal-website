@@ -12,8 +12,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir public
-          cp index.html style.css star-dividers.js shop-lanterns.js blossom.svg river.png sprites-*.png festival-no-shops.png stars.svg twinkle.svg jersey15.ttf OFL.txt michael-chen-resume.pdf public/
+          mkdir -p public/artwork
+          cp index.html style.css star-dividers.js shop-lanterns.js jersey15.ttf OFL.txt michael-chen-resume.pdf public/
+          for image in artwork/*; do
+            if [ -f "$image" ]; then
+              cp "$image" public/artwork/
+            fi
+          done
           touch public/.nojekyll
       - uses: JamesIves/github-pages-deploy-action@v4
         with:
