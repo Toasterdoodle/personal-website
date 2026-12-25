@@ -6,7 +6,7 @@
   <title>Michael Chen · Software Engineer</title>
   <meta name="description" content="Michael Chen is a software engineer in New York City working on cloud infrastructure and backend services at Capital One.">
   <meta name="theme-color" content="#0b0b21">
-  <link rel="icon" href="artwork/blossom.svg?v=2">
+  <link rel="icon" href="artwork/blossom-nearest-2px.png">
   <link rel="stylesheet" href="style.css">
   <script defer src="shop-lanterns.js"></script>
   <script defer src="star-dividers.js"></script>
@@ -15,12 +15,7 @@
   <a class="skip" href="#about">Skip introduction</a>
   <header id="home">
     <div class="night" aria-hidden="true">
-      <svg class="moon" viewBox="0 0 32 32" shape-rendering="crispEdges">
-        <path fill="#ffbf74" d="M12 1h8v1h3v2h3v2h2v3h2v3h1v8h-1v3h-2v3h-2v2h-3v2h-3v1h-8v-1H9v-2H6v-2H4v-3H2v-3H1v-8h1V9h2V6h2V4h3V2h3Z"/>
-        <path fill="#ffe7a3" d="M12 1h8v1h3v2h3v2h2v3h1v10h-1v3h-2v2h-2v2h-3v2h-3v1H9v-1H6v-2H4v-3H2v-3H1v-8h1V9h2V6h2V4h3V2h3Z"/>
-        <path fill="#fff9d6" d="M12 2h8v1h3v2h2v3h2v10h-2v3h-2v2h-4v2H9v-2H6v-3H4V10h1V7h2V5h3V3h2Z"/>
-        <path fill="#ffe7a3" d="M7 10h2V8h4v4h-2v2H7zM14 6h2v2h-2zM18 18h3v-2h4v4h-3v2h-4zM12 21h3v2h-3z"/>
-      </svg>
+      <img class="moon" src="artwork/moon-nearest-2px.png" alt="">
       <span class="meteor"></span>
       <span class="meteor"></span>
     </div>
@@ -28,9 +23,10 @@
       <svg class="town" viewBox="0 0 1671 941" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
         <!-- Each sprite window shows the resting pose in the first column. -->
         <defs>
-          <image id="market" href="artwork/sprites-market.png" width="1448" height="1086"/>
-          <image id="bridge" href="artwork/sprites-bridge.png" width="1448" height="1086"/>
-          <image id="river" href="artwork/sprites-river.png" width="1448" height="1086"/>
+          <image id="market" href="artwork/sprites-market-average-2px.png" width="1448" height="1086"/>
+          <image id="cat" href="artwork/sprites-bridge-nearest-2px.png" width="1448" height="1086"/>
+          <image id="bridge" href="artwork/sprites-bridge-average-2px.png" width="1448" height="1086"/>
+          <image id="river" href="artwork/sprites-river-average-2px.png" width="1448" height="1086"/>
           <radialGradient id="window-glow">
             <stop stop-color="#fff9b0" stop-opacity=".64"/>
             <stop offset=".44" stop-color="#ffdc60" stop-opacity=".5"/>
@@ -43,22 +39,7 @@
             <stop offset=".56" stop-color="#ff7200" stop-opacity=".25"/>
             <stop offset="1" stop-color="#ff5400" stop-opacity="0"/>
           </radialGradient>
-          <radialGradient id="lamp-silk">
-            <stop stop-color="#fffed6"/>
-            <stop offset=".54" stop-color="#ffeb58"/>
-            <stop offset=".85" stop-color="#ffb219"/>
-            <stop offset="1" stop-color="#ff710e"/>
-          </radialGradient>
-          <g id="paper-lamp" shape-rendering="crispEdges">
-            <path fill="#681628" d="M-2 0h4v74h-4zM-6 70h12v20H-6z"/>
-            <path fill="#ffb22c" d="M-1 0h2v72h-2z"/>
-            <path fill="#e7390c" d="M-4 72h8v16h-8z"/>
-            <path fill="#ff8b11" d="M-2 72h2v14h-2z"/>
-            <path fill="#f44b0b" stroke="#902010" stroke-width="2" d="M-11 10h22v55h-22z"/>
-            <path fill="url(#lamp-silk)" stroke="#9c381b" stroke-width="2" d="M-14 16h28v3h5v5h2v26h-2v6h-5v3h-28v-3h-5v-6h-2V24h2v-5h5z"/>
-            <path fill="none" stroke="#ff9710" stroke-width="2" opacity=".75" d="M-19 25h38M-20 30h40M-20 46h40M-19 51h38M-11 17v41M11 17v41"/>
-            <path fill="#fffab1" d="M-8 32h4v10h-4zM-4 61h8v2h-8z"/>
-          </g>
+          <image id="paper-lamp" href="artwork/lamp-nearest-2px.png" x="-22" width="44" height="90"/>
           <g id="lit-lamp">
             <circle cy="38" r="56" fill="url(#lamp-glow)"/>
             <use href="#paper-lamp"/>
@@ -67,7 +48,7 @@
         <image class="town-backdrop" href="artwork/festival-west-lake-tall-nearest-2px.png" width="1671" height="941" preserveAspectRatio="none"/>
         <!-- Match the 1672 px artwork to the 1671-unit town viewBox. -->
         <g id="shop-left">
-          <image href="artwork/sprites-shop-left.png" x="0" y="260" width="380" height="620"
+          <image href="artwork/sprites-shop-left-nearest-2px.png" x="0" y="260" width="380" height="620"
                  transform="scale(0.999401914 1)" preserveAspectRatio="none"/>
           <g class="window-light" transform="translate(0 260)">
             <ellipse cx="82" cy="205" rx="48" ry="67"/>
@@ -93,7 +74,7 @@
           </g>
         </g>
         <g id="shop-right">
-          <image href="artwork/sprites-shop-right.png" x="1292" y="260" width="380" height="620"
+          <image href="artwork/sprites-shop-right-nearest-2px.png" x="1292" y="260" width="380" height="620"
                  transform="scale(0.999401914 1)" preserveAspectRatio="none"/>
           <g class="window-light" transform="translate(1291 260)">
             <ellipse cx="162" cy="230" rx="46" ry="60"/>
@@ -119,24 +100,14 @@
           </g>
         </g>
 
-        <image href="artwork/sprites-cherry-trees.png" width="1671" height="941" preserveAspectRatio="none" pointer-events="none"/>
+        <image href="artwork/sprites-cherry-trees-nearest-2px.png" width="1671" height="941" preserveAspectRatio="none" pointer-events="none"/>
 
         <!-- Stepped silhouettes beneath the stalls, feet, paws and fishing stool. -->
-        <g fill="#280d1d" opacity=".66" shape-rendering="crispEdges">
-          <path d="M70 875H99V871H223V875H254V879H266V883H247V887H184V891H141V887H86V883H61V879H70Z"/>
-          <path d="M345 875H363V871H382V875H400V871H426V875H441V879H450V883H424V887H395V883H378V887H353V883H333V879H345Z"/>
-          <path d="M484 877H506V873H582V877H598V881H608V885H577V889H521V885H496V881H484Z"/>
-          <path d="M623 876H643V880H653V876H696V880H711V884H701V888H657V884H637V880H623Z"/>
-          <path d="M805 875H820V871H885V875H899V879H911V883H884V887H842V883H818V879H805Z"/>
-          <path d="M936 875H955V871H977V875H996V871H1016V875H1026V879H1036V883H1005V887H987V883H967V887H945V883H929V879H936Z"/>
-          <path d="M1077 868H1091V864H1196V868H1209V872H1221V876H1191V880H1165V876H1119V880H1096V876H1077Z"/>
-          <path d="M1305 879H1321V875H1382V879H1394V883H1412V887H1379V891H1338V887H1313V883H1305Z"/>
-          <path d="M1462 875H1480V871H1620V875H1637V879H1651V883H1625V887H1503V883H1451V879H1462Z"/>
-        </g>
+        <image href="artwork/shadows-nearest-2px.png" x="60" y="864" width="1590" height="26" opacity=".66"/>
         <svg x="51" y="643" width="224" height="244" viewBox="35 0 320 350"><use href="#market"/></svg>
         <svg x="274" y="660" width="180" height="226" viewBox="45 363 270 339"><use href="#market"/></svg>
         <svg x="442" y="660" width="216" height="226" viewBox="26 700 342 358"><use href="#market"/></svg>
-        <svg x="603" y="780" width="115" height="106" viewBox="78 37 276 255"><use href="#bridge"/></svg>
+        <svg x="603" y="780" width="115" height="106" viewBox="78 37 276 255"><use href="#cat"/></svg>
         <svg x="768" y="682" width="171" height="200" viewBox="98 327 289 340"><use href="#bridge"/></svg>
         <svg x="913" y="678" width="141" height="205" viewBox="84 676 258 374"><use href="#bridge"/></svg>
         <svg x="1046" y="657" width="214" height="223" viewBox="60 0 315 328"><use href="#river"/></svg>
@@ -145,7 +116,7 @@
       </svg>
     </div>
     <nav aria-label="Main">
-      <a class="brand" href="#home"><img src="artwork/blossom.svg?v=2" width="36" height="36" alt="">Michael Chen</a>
+      <a class="brand" href="#home"><img src="artwork/blossom-nearest-2px.png" width="36" height="36" alt="">Michael Chen</a>
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#education">Education</a>
@@ -178,7 +149,7 @@
   <main>
     <svg width="0" height="0" aria-hidden="true" style="position:absolute">
       <defs>
-        <path id="sky-star" d="M-1 -7h2v4h2v2h4v2h-4v2h-2v4h-2v-4h-2v-2h-4v-2h4v-2h2Z"/>
+        <path id="sky-star" d="M-1 -7h2v2h-2zM-1 -5h2v2h-2zM-3 -3h6v2h-6zM-7 -1h14v2h-14zM-3 1h6v2h-6zM-1 3h2v2h-2zM-1 5h2v2h-2z"/>
       </defs>
     </svg>
     <section id="about">
@@ -303,7 +274,7 @@
     </section>
   </main>
   <footer id="contact">
-    <img src="artwork/blossom.svg?v=2" alt="" width="40" height="40">
+    <img src="artwork/blossom-nearest-2px.png" alt="" width="40" height="40">
     <h2>Get in <em>touch</em></h2>
     <a class="pill" href="mailto:michaeljchen55@gmail.com">michaeljchen55@gmail.com ↗</a>
     <a href="#home">Back to top ↑</a>

@@ -49,7 +49,7 @@ header {
     radial-gradient(ellipse 40% 26% at 50% 55%, #09092133, transparent);
 }
 .town > svg { overflow: hidden }
-.town-backdrop { image-rendering: pixelated }
+.town image, .moon, img[src*="blossom-"] { image-rendering: pixelated }
 .window-light {
   fill: url(#window-glow);
   mix-blend-mode: screen;
@@ -75,7 +75,7 @@ header {
   content: "";
   position: absolute;
   inset: 0;
-  background: url(artwork/stars.svg) center top;
+  background: url(artwork/stars-nearest-2px.png) center top;
   mask-image: radial-gradient(ellipse 52% 62% at 50% 0%, black 72%, transparent 100%),
               radial-gradient(ellipse 28% 21% at 50% 41%, #0003 40%, black);
   mask-composite: intersect;
@@ -205,7 +205,7 @@ h2 { font-size: clamp(36px,4.6vw,62px); letter-spacing: 0 }
 section h2::before {
   content: "";
   display: block;
-  background: url(artwork/blossom.svg?v=2) center / contain no-repeat;
+  background: url(artwork/blossom-nearest-2px.png) center / contain no-repeat;
   width: 26px;
   height: 26px;
   margin-bottom: 18px;
@@ -226,7 +226,7 @@ footer {
   gap: 20px;
   background:
     linear-gradient(var(--night), transparent 14%),
-    url(artwork/river.png) center bottom / 100% 100% no-repeat;
+    url(artwork/river-average-2px.png) center bottom / 100% 100% no-repeat;
 }
 footer a:last-child { margin-top: 16px; font-size: 20px }
 @media (max-width: 900px) {
@@ -329,7 +329,7 @@ main a { font-size: 22px }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .night::before { background-image: url(artwork/twinkle.svg) }
+  .night::before { background-image: url(artwork/twinkle-nearest-2px.svg) }
 }
 
 /* The town and cherry trees occlude everything in the sky. */
@@ -395,7 +395,7 @@ main::before {
   inset: -64px 0 0;
   z-index: -1;
   pointer-events: none;
-  background: url(artwork/stars.svg) center top / 420px auto;
+  background: url(artwork/stars-nearest-2px.png) center top / 420px auto;
   mask-image: linear-gradient(transparent, black 100px, black calc(100% - 90px), transparent),
     linear-gradient(90deg, #000b, #0009 34%, #0003 43%, #0003 91%, #000b);
   mask-composite: intersect;
@@ -411,7 +411,7 @@ main::before {
 .constellation use:nth-child(3n) { fill: var(--gold) }
 .constellation use:nth-child(4n) { fill: #a9caff }
 @media (prefers-reduced-motion: no-preference) {
-  main::before { background-image: url(artwork/twinkle.svg) }
+  main::before { background-image: url(artwork/twinkle-nearest-2px.svg) }
   .constellation use { animation: starlight 3.6s ease-in-out infinite }
   .constellation use:nth-child(even) { animation-delay: -1.7s }
   .constellation use:nth-child(3n) { animation-duration: 4.7s; animation-delay: -.8s }
