@@ -226,7 +226,7 @@ footer {
   gap: 20px;
   background:
     linear-gradient(var(--night), transparent 14%),
-    url(artwork/river-average-2px.png) center bottom / 100% 100% no-repeat;
+    url(artwork/river.png) center bottom / 100% 100% no-repeat;
 }
 footer a:last-child { margin-top: 16px; font-size: 20px }
 @media (max-width: 900px) {
