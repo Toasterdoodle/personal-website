@@ -50,7 +50,7 @@ header {
     radial-gradient(ellipse 40% 26% at 50% 55%, #09092133, transparent);
 }
 .town > svg { overflow: hidden }
-.town image, .moon, img[src*="blossom-"] { image-rendering: pixelated }
+.town image, .moon { image-rendering: pixelated }
 .window-light {
   fill: url(#window-glow);
   mix-blend-mode: screen;
@@ -206,7 +206,7 @@ h2 { font-size: clamp(36px,4.6vw,62px); letter-spacing: 0 }
 section h2::before {
   content: "";
   display: block;
-  background: url(artwork/blossom-nearest-2px.png) center / contain no-repeat;
+  background: url(artwork/blossom.svg) center / contain no-repeat;
   width: 26px;
   height: 26px;
   margin-bottom: 18px;
