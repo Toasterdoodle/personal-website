@@ -21,7 +21,8 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px }
 .skip { position: absolute; top: -6rem; background: var(--night); padding: 1rem }
 .skip:focus { top: 0 }
 header {
-  min-height: max(680px, 100svh, min(60vw, 1060px));
+  /* Reserve the full town viewBox and the scroll button below it. */
+  min-height: max(680px, 100svh, calc(100vw * 941 / 1671 + 80px));
   display: grid;
   grid-template-rows: auto 1fr auto;
   position: relative;
